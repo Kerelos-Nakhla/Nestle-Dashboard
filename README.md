@@ -13,15 +13,79 @@
 
 ---
 
-## 📌 Executive Overview
+## What this answers
+
+- Which product types carry the business: 1,123,480 units across 699 orders, $4.68M in revenue and a 57.94% profit margin.
+- Which regional accounts and cities bring the most revenue, and which are underdeveloped.
+- Whether revenue and margin are tracking the target line over time, by month and by quarter.
+
+## Data
+
+> **Data:** the dataset in this repository is a training dataset, not real Nestlé data. The figures in this README and in the report are illustrative and do not represent actual Nestlé financial or operational performance. This project is not affiliated with, endorsed by, or sponsored by Nestlé.
+
+### 🏗️ Data Architecture & Star Schema
+
+The enterprise model is architected as an optimized **Star Schema**:
+
+- **Fact Table:**
+  - `fact_orders` — Grain: individual order line items. Contains `order_key`, `Date`, `Units Sold`, foreign keys (`product_key`, `customer_key`), and calculated monetary columns (`CC Total Revenue`, `CC Total Cost`, `CC Total Profit`).
+- **Dimension Tables:**
+  - `dim_product` — Catalog dimension storing `product_type`, `revenue_per_product`, `cost_per_product`, and `product_key`.
+  - `dim_customer` — Geographic and account dimension storing `customer_name`, `customer_address`, `city`, `state`, `zip_code`, and `country`.
+  - `dim_date` — Calendar dimension supporting continuous time intelligence (`Year`, `Quarter`, `Month`, `Day`).
+  - `Dax` — Dedicated calculation group table holding all DAX measures.
+
+## Getting Started
+
+1. Open `Nestle.pbix` in Power BI Desktop. The report was built with a recent Power BI Desktop version.
+2. The source workbooks are the `.xlsx` files in `Data/`. If Power BI asks for the source location, point it at that folder and refresh the model.
+3. `Dashboard Previews/` holds a screenshot of every report page, so the report can be followed without opening the file.
+
+What is in the repository: the `.pbix` report, the `Data/` workbooks (one table per file), the `Dashboard Previews/` screenshots, the `Assets/` images used in the report, and `sql/` with the SQL practice questions.
+
+### 🛠️ Tools & Technologies
+
+- 📊 **Power BI Desktop:** KPI design, visual storytelling, custom chart configuration, and interactive slicers.
+- 📐 **DAX (Data Analysis Expressions):** Profit margins, distinct counting, average order sizing, and SPLY time intelligence.
+- 🗄️ **Power BI Project (PBIP) & TMDL:** Source-control versioning for enterprise tabular model definitions.
+- ⚡ **Power Query (M):** Automated state normalization, null-customer key imputation, and multi-sheet staging.
+- 🏗️ **Dimensional Data Modeling:** 1-to-many single-direction star schema architecture.
+
+## Dashboard Preview
+
+### 🖼️ Dashboard Visual Tour & Storytelling
+
+#### 1. Landing Page
+<p align="center">
+  <img src="./Dashboard%20Previews/Landing%20Page.png" alt="Cookies & Chocolate Sales Performance — Landing Page" width="95%">
+</p>
+
+#### 2. Overview Dashboard — Page 1
+<p align="center">
+  <img src="./Dashboard%20Previews/1-%20Overview%20Page.png" alt="Cookies & Chocolate Sales Performance — Overview Dashboard, Page 1" width="95%">
+</p>
+
+#### 3. Overview Dashboard — Page 2
+<p align="center">
+  <img src="./Dashboard%20Previews/2-%20Overview%20Page.png" alt="Cookies & Chocolate Sales Performance — Overview Dashboard, Page 2" width="95%">
+</p>
+
+#### 4. Enterprise Star Schema Data Model
+<p align="center">
+  <img src="./Dashboard%20Previews/Model.png" alt="Cookies & Chocolate Sales Performance — Power BI Data Model" width="95%">
+</p>
+
+*The dashboard pages present the sales overview and supporting analysis, while the model view documents the underlying Power BI data architecture.*
+
+## Analysis
+
+### 📌 Executive Overview
 
 The **Cookies & Chocolate Sales Performance Dashboard** is an enterprise-grade retail analytics solution built in Power BI. Serving as an executive decision-support system, it evaluates commercial sales performance across products, regional corporate accounts, and multi-year time horizons.
 
 The platform transforms **1,123,480 units sold** across **699 validated orders** into an executive analytical layer monitoring **$4.68M in gross revenue**, **$2.71M in operating profit**, and a robust **57.94% overall profit margin**.
 
----
-
-## 📊 Commercial Financial Summary & Core KPIs
+### 📊 Commercial Financial Summary & Core KPIs
 
 | Metric | Portfolio Value | Description / Business Impact |
 | :--- | :---: | :--- |
@@ -35,9 +99,7 @@ The platform transforms **1,123,480 units sold** across **699 validated orders**
 | **Active Corporate Clients** | **5 Accounts (5 States)** | Distributed across Wisconsin, New York, Utah, Alabama, and Washington |
 | **Year-over-Year Target Growth** | **223.9% Above Target** | Actual sales performance dramatically outperformed target benchmark |
 
----
-
-## 📈 Product Contribution & Margin Analysis
+### 📈 Product Contribution & Margin Analysis
 
 The product portfolio comprises 6 core confectionery types exhibiting varied demand elasticity, pricing power, and margin contribution:
 
@@ -51,9 +113,7 @@ The product portfolio comprises 6 core confectionery types exhibiting varied dem
 | **Fortune Cookie** | 154,198.0 | $154,198.00 | $77,099.00 | $77,099.00 | **50.00%** | **3.30%** |
 | **Total / Weighted Average** | **1,123,480.0** | **$4,676,294.50** | **$1,966,789.63** | **$2,709,504.88** | **57.94%** | **100.0%** |
 
----
-
-## 🌎 Geographic & Regional Account Breakdown
+### 🌎 Geographic & Regional Account Breakdown
 
 Sales volume is distributed across 5 primary state territories:
 
@@ -65,9 +125,7 @@ Sales volume is distributed across 5 primary state territories:
 | **Alabama** | 114 | 179,447.5 | $725,758.50 | $423,499.63 | **58.35%** | **15.52%** |
 | **Washington** | 90 | 128,163.0 | $517,615.00 | $300,227.88 | **58.00%** | **11.07%** |
 
----
-
-## 💡 In-Depth Financial Analysis & Key Insights
+### 💡 In-Depth Financial Analysis & Key Insights
 
 1. **Volume & Profit Leader (Chocolate Chip):**
    - Generating **$1.69M in revenue (36.2% share)** and **$1.01M in profit**, Chocolate Chip is the undisputed commercial anchor. Combining high consumer demand with a **60.0% margin**, it drives over 37% of portfolio operating profits.
@@ -78,13 +136,11 @@ Sales volume is distributed across 5 primary state territories:
 4. **Target Outperformance:**
    - With sales pacing from $1.1M (2019) to over $3.6M (2020), actual commercial velocity outpaced target forecasts by **223.9%**, driven by strong wholesale re-order rates.
 
----
-
-## 📐 Key DAX Measures & Formula Reference
+### 📐 Key DAX Measures & Formula Reference
 
 All core calculations are centralized inside the dedicated `Dax` table in the Power BI Semantic Model:
 
-### 1. Revenue, Cost & Profit Engine
+#### 1. Revenue, Cost & Profit Engine
 Calculates line-level commercial realization across the transactions fact table:
 
 ```dax
@@ -105,7 +161,7 @@ Profit Margin % =
 DIVIDE([Total Profit], [Total Revenue])
 ```
 
-### 2. Operational Volume & Customer Metrics
+#### 2. Operational Volume & Customer Metrics
 Measures transaction frequency, customer base breadth, and order density:
 
 ```dax
@@ -126,7 +182,7 @@ AVG Sales by Order =
 DIVIDE([Total Revenue], [Count Orders])
 ```
 
-### 3. Dynamic Time Intelligence & YoY Benchmarking
+#### 3. Dynamic Time Intelligence & YoY Benchmarking
 Evaluates performance trends against prior-year milestones:
 
 ```dax
@@ -138,9 +194,7 @@ CALCULATE(
 )
 ```
 
----
-
-## 🎯 Business Problem & Objectives
+### 🎯 Business Problem & Objectives
 
 1. 📈 **Sales Expansion & Velocity:** Track revenue growth across monthly and quarterly cycles.
 2. 🍪 **Product Portfolio Optimization:** Benchmark profitability across product types to determine optimal manufacturing allocation.
@@ -148,59 +202,26 @@ CALCULATE(
 4. 💰 **Margin Protection:** Ensure cost fluctuations do not erode the healthy 57%+ target margin.
 5. 🎯 **Target Benchmark Tracking:** Continuously monitor actual vs. expected target lines using Power BI KPI visuals.
 
----
+## SQL
 
-## 🖼️ Dashboard Visual Tour & Storytelling
+The SQL side of this project is being added. `sql/README.md` tracks the five questions below as a checklist and `sql/queries.sql` will hold the queries. Nothing has been written there yet, so no query results are published for these questions.
 
-### 1. Landing Page
-<p align="center">
-  <img src="./Dashboard%20Previews/Landing%20Page.png" alt="Cookies & Chocolate Sales Performance — Landing Page" width="95%">
-</p>
+The schema is the set of workbooks in `Data/`, one table per file. Load them into any SQL engine (DuckDB, SQLite, SQL Server, PostgreSQL) to run the queries.
 
-### 2. Overview Dashboard — Page 1
-<p align="center">
-  <img src="./Dashboard%20Previews/1-%20Overview%20Page.png" alt="Cookies & Chocolate Sales Performance — Overview Dashboard, Page 1" width="95%">
-</p>
+1. For each customer (regional account), rank products by revenue and return the top 3 per customer (`ROW_NUMBER` over `fact_orders` joined to `dim_product` and `dim_customer`).
+2. Monthly revenue, cost and profit with the change against the previous month (`LAG`) and a running year-to-date total (`SUM ... OVER`), using `dim_date`.
+3. Product contribution: each product's share of total revenue and of total profit, so high-volume and high-margin products can be compared.
+4. Data-quality check: `fact_orders` rows whose `product_key` has no match in `dim_product`, and order dates that do not exist in `dim_date`.
+5. Order economics by customer: average order value, average units per order, and each customer's share of total revenue.
 
-### 3. Overview Dashboard — Page 2
-<p align="center">
-  <img src="./Dashboard%20Previews/2-%20Overview%20Page.png" alt="Cookies & Chocolate Sales Performance — Overview Dashboard, Page 2" width="95%">
-</p>
+## Notes and limitations
 
-### 4. Enterprise Star Schema Data Model
-<p align="center">
-  <img src="./Dashboard%20Previews/Model.png" alt="Cookies & Chocolate Sales Performance — Power BI Data Model" width="95%">
-</p>
+- Every figure in this README is computed from the training dataset in `Data/`. Treat the numbers as an illustration of the analysis, not as a report on the real organisation.
+- The screenshots in `Dashboard Previews/` are static. Interactivity (slicers, drill-through, tooltips) needs the `.pbix` file opened in Power BI Desktop.
+- The SQL section is a plan, not a result. The five questions are listed so the queries can be reviewed as they are written.
+- Bands, tiers and segments used in the report are fields defined in the dataset, not external industry benchmarks.
 
-*The dashboard pages present the sales overview and supporting analysis, while the model view documents the underlying Power BI data architecture.*
-
----
-
-## 🏗️ Data Architecture & Star Schema
-
-The enterprise model is architected as an optimized **Star Schema**:
-
-- **Fact Table:**
-  - `fact_orders` — Grain: individual order line items. Contains `order_key`, `Date`, `Units Sold`, foreign keys (`product_key`, `customer_key`), and calculated monetary columns (`CC Total Revenue`, `CC Total Cost`, `CC Total Profit`).
-- **Dimension Tables:**
-  - `dim_product` — Catalog dimension storing `product_type`, `revenue_per_product`, `cost_per_product`, and `product_key`.
-  - `dim_customer` — Geographic and account dimension storing `customer_name`, `customer_address`, `city`, `state`, `zip_code`, and `country`.
-  - `dim_date` — Calendar dimension supporting continuous time intelligence (`Year`, `Quarter`, `Month`, `Day`).
-  - `Dax` — Dedicated calculation group table holding all DAX measures.
-
----
-
-## 🛠️ Tools & Technologies
-
-- 📊 **Power BI Desktop:** KPI design, visual storytelling, custom chart configuration, and interactive slicers.
-- 📐 **DAX (Data Analysis Expressions):** Profit margins, distinct counting, average order sizing, and SPLY time intelligence.
-- 🗄️ **Power BI Project (PBIP) & TMDL:** Source-control versioning for enterprise tabular model definitions.
-- ⚡ **Power Query (M):** Automated state normalization, null-customer key imputation, and multi-sheet staging.
-- 🏗️ **Dimensional Data Modeling:** 1-to-many single-direction star schema architecture.
-
----
-
-## 📜 License & Author
+### 📜 License & Author
 
 - **Author:** Kerelos Nakhla ([GitHub](https://github.com/Kerelos-Nakhla))
 - **License:** MIT License
